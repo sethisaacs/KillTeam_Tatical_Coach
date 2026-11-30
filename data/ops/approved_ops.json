@@ -1,0 +1,68 @@
+{
+  "pack_name": "Kill Team Approved Ops",
+  "version": "1.0",
+  "scoring_rules": {
+    "max_vp_per_category": 6,
+    "turning_points": 4,
+    "crit_op_starts_scoring": 2
+  },
+  "kill_op_rules": {
+    "description": "Each player tracks a Kill Grade from 0 to 5 based on how many enemy operatives have been incapacitated relative to the enemy's starting operative count. Gain 1 VP each time your Kill Grade increases, plus 1 VP at the end of TP4 if your Kill Grade is higher than your opponent's.",
+    "tactical_notes": "Elite teams like Murderwing have fewer operatives, meaning every single casualty pushes the opponent's Kill Grade up faster."
+  },
+  "crit_ops": [
+    {
+      "id": "crit_op_sample_secure",
+      "name": "Sample Crit Op (Replace from Approved Ops Deck)",
+      "mission_action": {
+        "name": "Sample Mission Action",
+        "ap_cost": 1,
+        "restrictions": "Must control an objective marker and not be within enemy control range."
+      },
+      "scoring_conditions": [
+        "At the end of Turning Points 2, 3, and 4: Score 1 VP for controlling at least one objective marker, 1 VP for controlling more than your opponent, and 1 VP for fulfilling the mission action condition."
+      ]
+    }
+  ],
+  "tac_ops": {
+    "Recon": [
+      {
+        "id": "recon_sample_1",
+        "name": "Sample Recon Tac Op (e.g., Plant Beacons / Scout / Recover)",
+        "archetype": "Recon",
+        "reveal_timing": "When first scoring condition is met or at the end of a Turning Point.",
+        "scoring_conditions": "Placeholder: Paste exact VP conditions and AP/action requirements from your Approved Ops card.",
+        "tactical_notes": "Favors high-mobility operatives (Murderwing Boost / Canoptek fast units) reaching board edges or enemy territory."
+      }
+    ],
+    "Seek & Destroy": [
+      {
+        "id": "seek_destroy_sample_1",
+        "name": "Sample Seek & Destroy Tac Op (e.g., Confirm Kill / Overrun / Rout)",
+        "archetype": "Seek & Destroy",
+        "reveal_timing": "As specified on card.",
+        "scoring_conditions": "Placeholder: Paste exact VP conditions (e.g., picking up kill tokens or incapacitating enemies near center/drop zone).",
+        "tactical_notes": "Synergizes with aggressive trades, but beware of exposing operatives to counter-fire."
+      }
+    ],
+    "Security": [
+      {
+        "id": "security_sample_1",
+        "name": "Sample Security Tac Op (e.g., Secure Center / Take Ground / Contain)",
+        "archetype": "Security",
+        "reveal_timing": "As specified on card.",
+        "scoring_conditions": "Placeholder: Paste exact VP conditions for holding terrain features or territory.",
+        "tactical_notes": "Strong for Canoptek Circle holding defensive positions and matrix nodes."
+      }
+    ],
+    "Infiltration": [
+      {
+        "id": "infiltration_sample_1",
+        "name": "Sample Infiltration Tac Op",
+        "archetype": "Infiltration",
+        "reveal_timing": "As specified on card.",
+        "scoring_conditions": "Placeholder: Paste exact VP conditions from your Approved Ops card."
+      }
+    ]
+  }
+}
