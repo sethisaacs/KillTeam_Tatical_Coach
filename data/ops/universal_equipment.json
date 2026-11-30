@@ -1,0 +1,78 @@
+{
+  "category": "Universal Equipment",
+  "max_selections_per_player": 4,
+  "items": [
+    {
+      "id": "ammo_cache",
+      "name": "Ammo Cache",
+      "type": "Terrain / Marker",
+      "quantity": 1,
+      "effect": "Set up a marker wholly within your territory. Once per Turning Point, a friendly operative within 2\" of it can re-roll one attack die during a Shoot action.",
+      "tactical_notes": "Great anchor for stationary shooting operatives."
+    },
+    {
+      "id": "comms_device",
+      "name": "Comms Device",
+      "type": "Terrain / Marker",
+      "quantity": 1,
+      "effect": "Set up a marker wholly within your territory. While a friendly operative is within control range of it, add 3\" to the distance requirement of its support/communication abilities.",
+      "tactical_notes": "High value for Canoptek Circle network/support range extension."
+    },
+    {
+      "id": "mines",
+      "name": "Mines",
+      "type": "Terrain / Marker",
+      "quantity": 1,
+      "effect": "Set up a Proximity Mine marker wholly within your territory (more than 2\" from other markers/access points). Detonates when an enemy moves within control range, inflicting 2D3+3 damage.",
+      "tactical_notes": "Creates a localized danger zone that deters Murderwing charges or objective rushes."
+    },
+    {
+      "id": "light_barricades",
+      "name": "Light Barricades",
+      "type": "Terrain",
+      "quantity": 2,
+      "effect": "Set up two Light cover terrain pieces wholly within your territory before the battle.",
+      "tactical_notes": "Provides Conceal cover in open lanes on Volkus or Tomb World."
+    },
+    {
+      "id": "heavy_barricade",
+      "name": "Heavy Barricade",
+      "type": "Terrain",
+      "quantity": 1,
+      "effect": "Set up one Heavy cover terrain piece wholly within your territory.",
+      "tactical_notes": "Protects key operatives from Vantage/Seek Light shooting."
+    },
+    {
+      "id": "ladders",
+      "name": "Ladders",
+      "type": "Terrain",
+      "quantity": 2,
+      "effect": "Attach up to two ladders to terrain features; operatives treat climbing them as 1\" vertical distance.",
+      "tactical_notes": "Crucial on Killzone: Volkus for fast Vantage access."
+    },
+    {
+      "id": "portable_barricade",
+      "name": "Portable Barricade",
+      "type": "Terrain / Carried",
+      "quantity": 1,
+      "effect": "Provides Light cover and can be carried by an operative using a specific movement action (reducing Move stat while carried).",
+      "tactical_notes": "Allows safe mid-board advancement for objective runners."
+    },
+    {
+      "id": "utility_grenades",
+      "name": "Utility Grenades (Smoke / Stun)",
+      "type": "Equipment / Weapons",
+      "quantity": 2,
+      "effect": "Select two grenades (Smoke creates an obscuring cloud; Stun reduces target APL by 1).",
+      "tactical_notes": "Smoke blocks enemy shooting lines; Stun denies objective control or 3-APL combos."
+    },
+    {
+      "id": "explosive_grenades",
+      "name": "Explosive Grenades (Frag / Krak)",
+      "type": "Weapons",
+      "quantity": 2,
+      "effect": "Select two grenades (Frag: Blast 2\" vs hordes; Krak: Piercing 1, High Dmg vs elites like Murderwing).",
+      "tactical_notes": "Krak grenades give low-piercing operatives an anti-elite threat."
+    }
+  ]
+}
