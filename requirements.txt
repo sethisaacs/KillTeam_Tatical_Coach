@@ -1,1 +1,5 @@
-
+google-genai
+pymupdf
+shapely
+python-dotenv
+pydantic
