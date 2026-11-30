@@ -22,5 +22,5 @@ A cross-platform (Windows/Linux) AI tactical assistant for **Warhammer 40,000: K
 ## Local Setup (Windows & Linux)
 1. Clone the repository:
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/sethisaacs/KillTeam_Tatical_Coach.git
    cd killteam-tactical-coach
