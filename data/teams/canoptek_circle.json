@@ -1,0 +1,82 @@
+{
+  "faction_name": "Canoptek Circle",
+  "version": "1.0",
+  "archetypes": ["Security", "Recon"],
+  "faction_rules": [
+    {
+      "name": "Example: Canoptek Matrix / Node Rule",
+      "category": "Core Faction Mechanic",
+      "description": "Placeholder: Paste exact wording from the Canoptek Circle PDF regarding node ranges, network buffs, or reanimation protocols.",
+      "tactical_notes": "High priority for positional scoring; losing key node controllers breaks team synergy."
+    }
+  ],
+  "operatives": [
+    {
+      "id": "canoptek_leader_placeholder",
+      "name": "Sample Operative (Replace from PDF)",
+      "keywords": ["CANOPTEK CIRCLE", "NECRON", "LEADER"],
+      "stats": {
+        "apl": 3,
+        "move_inches": 6,
+        "save": "3+",
+        "wounds": 12
+      },
+      "point_value_weight": 8,
+      "weapons": [
+        {
+          "name": "Sample Ranged Weapon",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 3,
+          "damage_critical": 4,
+          "special_rules": ["Piercing 1", "Lethal 5+"]
+        },
+        {
+          "name": "Sample Melee Weapon",
+          "type": "Melee",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 3,
+          "damage_critical": 5,
+          "special_rules": []
+        }
+      ],
+      "unique_actions": [
+        {
+          "name": "Sample Unique Action",
+          "ap_cost": 1,
+          "description": "Placeholder: Paste exact action text and range restrictions from the datacard."
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Sample Passive Ability",
+          "description": "Placeholder: Paste passive ability text from the datacard."
+        }
+      ]
+    }
+  ],
+  "strategy_ploys": [
+    {
+      "name": "Sample Strategy Ploy",
+      "cp_cost": 1,
+      "timing": "Strategy Phase",
+      "description": "Placeholder: Paste Strategy Ploy text from the PDF."
+    }
+  ],
+  "firefight_ploys": [
+    {
+      "name": "Sample Firefight Ploy",
+      "cp_cost": 1,
+      "timing": "During Activation / Enemy Attack",
+      "description": "Placeholder: Paste Firefight Ploy text from the PDF."
+    }
+  ],
+  "faction_equipment": [
+    {
+      "name": "Sample Faction Equipment",
+      "description": "Placeholder: Paste Faction Equipment text from the PDF."
+    }
+  ]
+}
