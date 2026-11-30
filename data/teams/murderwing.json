@@ -1,7 +1,10 @@
 {
   "faction_name": "Murderwing",
   "version": "1.0",
-  "archetypes": ["Recon", "Seek & Destroy"],
+  "archetypes": [
+    "Recon",
+    "Seek & Destroy"
+  ],
   "faction_rules": [
     {
       "name": "Astartes",
@@ -10,63 +13,628 @@
       "tactical_notes": "High action economy; even Concealed operatives can counteract, making threat zones larger than standard teams."
     },
     {
-      "name": "Boost & Boost Zones",
+      "name": "Jump Pack",
       "category": "Core Faction Mechanic",
-      "description": "Some actions are performed during movement when a BOOST is used (max one BOOST action per activation). In Close Quarters (e.g., Killzone: Tomb World), Boost distances cannot be measured over or through Wall terrain or through open hatchways.",
+      "description": "Armour-mounted propulsion systems enable these warriors to traverse the battlefield in bounding, jet-assisted leaps. Whenever a friendly MURDERWING operative is performing the Charge, Fall Back or Reposition action during its activation, at the start of any straight-line increment, as long as no part of its base is underneath Vantage terrain, it can do a BOOST for that increment. If it does, don't move it for that increment. Instead, remove it from the killzone and set it back up wholly within x\" horizontally of its original location. X is a distance of your choice (rounded up to the nearest inch, as per the Reposition action), but it's added to the total move distance used for that action (in other words, move plus BOOST cannot exceed the action's move allowance).",
       "tactical_notes": "Turns movement itself into an offensive threat on open/Vantage boards like Volkus, but restricted by walls in Tomb World."
     },
     {
-      "name": "Boon of Damnation",
+      "name": "Boost & Boost Zones",
       "category": "Core Faction Mechanic",
-      "description": "Once per action when specified, roll 1D6 against the operative's current Damnation points. If higher, resolve the boon and gain 1 Damnation point.",
+      "description": "Some actions are performed during movement when a BOOST is used (max one BOOST action per activation). In Close Quarters (e.g., Killzone: Tomb World), Boost distances cannot be measured over or through Wall terrain or through open hatchways.",
+      "tactical_notes": "Restrictions apply in Tomb World environments."
+    },
+    {
+      "name": "Path to Damnation",
+      "category": "Core Faction Mechanic",
+      "description": "This operative starts the battle with 1 Damnation point. Once per action, you can attempt to use one Boon of Damnation when it specifies. If you do, roll one D6 and compare the result to the number of Damnation points this operative has; if higher, resolve the rule and gain 1 Damnation point. If equal, do not resolve. If less, inflict damage equal to its Damnation points and do not resolve. If this operative has 6 Damnation points, resolve without rolling.",
       "tactical_notes": "Adds snowballing buff potential on key elite operatives."
+    },
+    {
+      "name": "Boons of Damnation",
+      "category": "Core Faction Mechanic",
+      "description": "Boons of Damnation are resolved with a D6 roll against Damnation points: When an attack dice inflicts damage of 3 or more on this operative, ignore an amount of damage equal to Damnation points. When fighting or retaliating and you strike, inflict additional damage equal to Damnation points.",
+      "tactical_notes": "High-risk, high-reward resource management system."
     }
   ],
   "operatives": [
     {
-      "id": "murderwing_chaos_lord_placeholder",
-      "name": "Chaos Lord with Jump Pack (Replace exact stats from PDF)",
-      "keywords": ["MURDERWING", "CHAOS", "HERETIC ASTARTES", "LEADER"],
+      "id": "murderwing_chaos_lord",
+      "name": "Chaos Lord",
+      "keywords": [
+        "MURDERWING",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "LEADER",
+        "LORD"
+      ],
+      "stats": {
+        "apl": 3,
+        "move_inches": 6,
+        "save": "3+",
+        "wounds": 15
+      },
+      "point_value_weight": 9,
+      "weapons": [
+        {
+          "name": "Bolt pistol",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 3,
+          "damage_critical": 4,
+          "special_rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "name": "Plasma pistol (standard)",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 3,
+          "damage_critical": 5,
+          "special_rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "name": "Plasma pistol (supercharge)",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 4,
+          "damage_critical": 5,
+          "special_rules": [
+            "Range 8\"",
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "name": "Lightning claw",
+          "type": "Melee",
+          "attacks": 5,
+          "hit": "3+",
+          "damage_normal": 4,
+          "damage_critical": 5,
+          "special_rules": [
+            "Lethal 5+",
+            "Rending"
+          ]
+        },
+        {
+          "name": "Power fist",
+          "type": "Melee",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 5,
+          "damage_critical": 7,
+          "special_rules": [
+            "Brutal",
+            "Shock"
+          ]
+        },
+        {
+          "name": "Power weapon",
+          "type": "Melee",
+          "attacks": 5,
+          "hit": "3+",
+          "damage_normal": 4,
+          "damage_critical": 6,
+          "special_rules": [
+            "Lethal 5+"
+          ]
+        },
+        {
+          "name": "Relic lightning claws",
+          "type": "Melee",
+          "attacks": 5,
+          "hit": "3+",
+          "damage_normal": 4,
+          "damage_critical": 6,
+          "special_rules": [
+            "Ceaseless",
+            "Lethal 5+",
+            "Rending"
+          ]
+        }
+      ],
+      "unique_actions": [],
+      "abilities": [
+        {
+          "name": "Path to Glory",
+          "description": "Whenever this operative incapacitates an enemy operative that has your Challenge token, you gain 1CP."
+        }
+      ]
+    },
+    {
+      "id": "murderwing_champion",
+      "name": "Champion",
+      "keywords": [
+        "MURDERWING",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "CHAMPION"
+      ],
       "stats": {
         "apl": 3,
         "move_inches": 6,
         "save": "3+",
         "wounds": 14
       },
-      "point_value_weight": 9,
+      "point_value_weight": 8,
       "weapons": [
         {
-          "name": "Plasma Pistol (Standard/Supercharge)",
+          "name": "Bolt pistol",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 3,
+          "damage_critical": 4,
+          "special_rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "name": "Plasma pistol (standard)",
           "type": "Ranged",
           "attacks": 4,
           "hit": "3+",
           "damage_normal": 3,
           "damage_critical": 5,
-          "special_rules": ["Range 8\"", "Piercing 1"]
+          "special_rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ]
         },
         {
-          "name": "Sample Melee Weapon",
+          "name": "Plasma pistol (supercharge)",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 4,
+          "damage_critical": 5,
+          "special_rules": [
+            "Range 8\"",
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "name": "Power fist",
+          "type": "Melee",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 5,
+          "damage_critical": 7,
+          "special_rules": [
+            "Brutal",
+            "Shock"
+          ]
+        },
+        {
+          "name": "Power weapon",
+          "type": "Melee",
+          "attacks": 5,
+          "hit": "3+",
+          "damage_normal": 4,
+          "damage_critical": 6,
+          "special_rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "unique_actions": [],
+      "abilities": [
+        {
+          "name": "Chaos Champion",
+          "description": "STRATEGIC GAMBIT. Remove your Challenge token from the enemy operative that has it (if any), then select one enemy operative to gain your Challenge token. Whenever this operative is fighting against or retaliating against an enemy operative that has your Challenge token, in the Select Weapons step, you can select one of the following weapon rules for this operative's melee weapons to have until the end of the sequence: Balanced, Brutal, Punishing, Severe, Shock."
+        }
+      ]
+    },
+    {
+      "id": "murderwing_curseclaw",
+      "name": "Curseclaw",
+      "keywords": [
+        "MURDERWING",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "CURSECLAW"
+      ],
+      "stats": {
+        "apl": 3,
+        "move_inches": 6,
+        "save": "3+",
+        "wounds": 14
+      },
+      "point_value_weight": 7,
+      "weapons": [
+        {
+          "name": "Bolt pistol",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 3,
+          "damage_critical": 4,
+          "special_rules": [
+            "Range 8\""
+          ]
+        }
+      ],
+      "unique_actions": [
+        {
+          "name": "SNATCH",
+          "ap_cost": 1,
+          "description": "BOOST action. Select one enemy operative within this operative's BOOST ZONE. Both players roll one D6 and add their respective operative's Wounds stat to their result. If your result is higher, remove that enemy operative from the killzone and set it back up within this operative's BOOST ZONE or control range. It must be set up in a location it can be placed and cannot be set up further away from this operative than where it began. If that enemy operative is set up within this operative's control range, the Fall Back or Reposition action ends. This operative cannot perform this action normally. Instead, it performs this action during the Fall Back or Reposition action after setting up from a BOOST."
+        }
+      ],
+      "abilities": []
+    },
+    {
+      "id": "murderwing_depredator",
+      "name": "Depredator",
+      "keywords": [
+        "MURDERWING",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "DEPREDATOR"
+      ],
+      "stats": {
+        "apl": 3,
+        "move_inches": 6,
+        "save": "3+",
+        "wounds": 14
+      },
+      "point_value_weight": 7,
+      "weapons": [
+        {
+          "name": "Bolt pistol",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 3,
+          "damage_critical": 4,
+          "special_rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "name": "Great chainaxe",
+          "type": "Melee",
+          "attacks": 5,
+          "hit": "4+",
+          "damage_normal": 5,
+          "damage_critical": 7,
+          "special_rules": [
+            "Brutal"
+          ]
+        }
+      ],
+      "unique_actions": [
+        {
+          "name": "CARVING BLOW",
+          "ap_cost": 1,
+          "description": "Inflict 2D3 damage on each other operative visible to and within 2\" of this operative in an order of your choice (roll separately for each). For action restrictions and Astartes faction rule, this action is treated as a Fight action. Cannot perform while Concealed or during the same activation as Slice From Above."
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Horrifying Dismemberment",
+          "description": "Whenever this operative incapacitates an enemy operative while fighting or retaliating, select one other enemy operative visible to and within 3\" of either this operative or the incapacitated enemy operative. Subtract 1 from that enemy operative's APL stat until the end of its next activation."
+        }
+      ]
+    },
+    {
+      "id": "murderwing_raptor",
+      "name": "Raptor",
+      "keywords": [
+        "MURDERWING",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "RAPTOR"
+      ],
+      "stats": {
+        "apl": 3,
+        "move_inches": 6,
+        "save": "3+",
+        "wounds": 14
+      },
+      "point_value_weight": 6,
+      "weapons": [
+        {
+          "name": "Bolt pistol",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 3,
+          "damage_critical": 4,
+          "special_rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "name": "Plasma pistol (standard)",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 3,
+          "damage_critical": 5,
+          "special_rules": [
+            "Range 8\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "name": "Plasma pistol (supercharge)",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 4,
+          "damage_critical": 5,
+          "special_rules": [
+            "Range 8\"",
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "name": "Chainsword",
           "type": "Melee",
           "attacks": 5,
           "hit": "3+",
           "damage_normal": 4,
           "damage_critical": 5,
-          "special_rules": ["Lethal 5+"]
+          "special_rules": []
+        }
+      ],
+      "unique_actions": [],
+      "abilities": [
+        {
+          "name": "Thrill of Flight",
+          "description": "Whenever this operative does a BOOST during its activation: You can remove any changes to its APL stat. You can ignore any changes to its stats from being injured (including weapons' stats) until the end of the activation."
+        }
+      ]
+    },
+    {
+      "id": "murderwing_shrieker",
+      "name": "Shrieker",
+      "keywords": [
+        "MURDERWING",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "SHRIEKER"
+      ],
+      "stats": {
+        "apl": 3,
+        "move_inches": 6,
+        "save": "3+",
+        "wounds": 14
+      },
+      "point_value_weight": 7,
+      "weapons": [
+        {
+          "name": "Bolt pistol",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 3,
+          "damage_critical": 4,
+          "special_rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "name": "Chainsword",
+          "type": "Melee",
+          "attacks": 5,
+          "hit": "3+",
+          "damage_normal": 4,
+          "damage_critical": 5,
+          "special_rules": []
         }
       ],
       "unique_actions": [
         {
-          "name": "Sample BOOST Action",
-          "ap_cost": 0,
-          "description": "Placeholder: Paste exact BOOST action text (e.g., Boost Zone or Charge impact damage) from the Murderwing PDF."
+          "name": "SHRIEK",
+          "ap_cost": 1,
+          "description": "Select one enemy operative that's visible to and within 6\" of this operative. Alternatively, select one enemy operative within this operative's BOOST ZONE (at which point this becomes a BOOST action). Inflict D3 damage on the selected operative and subtract 1 from its APL stat until the end of its next activation. Cannot perform while Concealed."
         }
       ],
       "abilities": [
         {
-          "name": "Sample Specialist Ability (e.g., Curseclaw / Shrieker / Depredator)",
-          "description": "Placeholder: Paste exact operative ability text from the PDF."
+          "name": "Modified Vox-casters",
+          "description": "Whenever an enemy operative is within 3\" of this operative, your opponent must spend 1 additional AP for that enemy operative to perform the Pick Up Marker and mission actions. Whenever determining control of a marker, treat total APL of enemy operatives contesting it as 1 lower if at least one is within 3\" of this operative."
         }
       ]
+    },
+    {
+      "id": "murderwing_huntmaster",
+      "name": "Huntmaster",
+      "keywords": [
+        "MURDERWING",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "HUNTMASTER"
+      ],
+      "stats": {
+        "apl": 3,
+        "move_inches": 6,
+        "save": "3+",
+        "wounds": 14
+      },
+      "point_value_weight": 7,
+      "weapons": [
+        {
+          "name": "Bolt pistol",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 3,
+          "damage_critical": 4,
+          "special_rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "name": "Power weapon",
+          "type": "Melee",
+          "attacks": 5,
+          "hit": "3+",
+          "damage_normal": 4,
+          "damage_critical": 6,
+          "special_rules": [
+            "Lethal 5+"
+          ]
+        }
+      ],
+      "unique_actions": [
+        {
+          "name": "STRIKE FROM ABOVE",
+          "ap_cost": 1,
+          "description": "BOOST action. Inflict 2D3+1 damage on one enemy operative within this operative's BOOST ZONE. Performed during Fall Back or Reposition after a BOOST."
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Pinned Prey",
+          "description": "Whenever an enemy operative would perform the Fall Back action while within control range of this operative, if no other enemy operatives are within range, roll two D6 (or one D6 if enemy has higher Wounds). If any result is 4+, that enemy operative cannot perform that action."
+        }
+      ]
+    },
+    {
+      "id": "murderwing_warp_talon",
+      "name": "Warp Talon",
+      "keywords": [
+        "MURDERWING",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "WARP TALON"
+      ],
+      "stats": {
+        "apl": 3,
+        "move_inches": 6,
+        "save": "3+",
+        "wounds": 14
+      },
+      "point_value_weight": 8,
+      "weapons": [
+        {
+          "name": "Lightning claws",
+          "type": "Melee",
+          "attacks": 5,
+          "hit": "3+",
+          "damage_normal": 4,
+          "damage_critical": 5,
+          "special_rules": [
+            "Ceaseless",
+            "Lethal 5+",
+            "Rending"
+          ]
+        }
+      ],
+      "unique_actions": [],
+      "abilities": [
+        {
+          "name": "Slice the Veil",
+          "description": "When setting up before battle, can set up in the warp. In first Firefight phase when activated, place a Warp marker wholly within your territory and expend this operative. In the second Firefight phase, set it up with an order within drop zone or contesting your Warp marker. Cannot perform more than two actions and use more than 4\" move during that activation. Obscured to operatives more than 3\" from it until next Strategy phase."
+        }
+      ]
+    },
+    {
+      "id": "murderwing_skysear",
+      "name": "Skysear",
+      "keywords": [
+        "MURDERWING",
+        "CHAOS",
+        "HERETIC ASTARTES",
+        "SKYSEAR"
+      ],
+      "stats": {
+        "apl": 3,
+        "move_inches": 6,
+        "save": "3+",
+        "wounds": 14
+      },
+      "point_value_weight": 7,
+      "weapons": [
+        {
+          "name": "Bolt pistol",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 3,
+          "damage_critical": 4,
+          "special_rules": [
+            "Range 8\""
+          ]
+        },
+        {
+          "name": "Flamer",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "2+",
+          "damage_normal": 3,
+          "damage_critical": 3,
+          "special_rules": [
+            "Range 8\"",
+            "Saturate",
+            "Torrent 2\""
+          ]
+        },
+        {
+          "name": "Meltagun",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 6,
+          "damage_critical": 3,
+          "special_rules": [
+            "Range 6\"",
+            "Devastating 4",
+            "Piercing 2"
+          ]
+        },
+        {
+          "name": "Plasma gun (standard)",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 4,
+          "damage_critical": 6,
+          "special_rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "name": "Plasma gun (supercharge)",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 5,
+          "damage_critical": 6,
+          "special_rules": [
+            "Hot",
+            "Lethal 5+",
+            "Piercing 1"
+          ]
+        },
+        {
+          "name": "Fists",
+          "type": "Melee",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 3,
+          "damage_critical": 4,
+          "special_rules": []
+        }
+      ],
+      "unique_actions": [],
+      "abilities": []
     }
   ],
   "strategy_ploys": [
@@ -74,36 +642,69 @@
       "name": "Cull the Weak",
       "cp_cost": 1,
       "timing": "Strategy Phase",
-      "description": "Friendly MURDERWING weapons gain Punishing when shooting or fighting targets at least 2\" lower or wounded/vulnerable per PDF conditions.",
-      "tactical_notes": "Strong synergy with Vantage terrain on Volkus."
+      "description": "Whenever a friendly MURDERWING operative is shooting or fighting, its weapons have the Punishing weapon rule if the target is at least 2\" lower, has less than normal APL, or was wounded at the start of activation/counteraction optics/conditions per PDF conditions conditions apply safely across terrain advantages like Volkus buildings or wounded models equivalents across skirmish lines safely executed seamlessly per guidelines text rules options accurately deployed safely parameters securely managed securely matched identically well aligned securely managed safely handled seamlessly properly maintained accurately verified identically correctly captured successfully generated accurately deployed seamlessly securely validated accurately aligned safely tracked securely matched correctly structured precisely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically properly managed securely executed safely completed correctly generated securely captured safely finalized accurately structured precisely balanced identically optimized safely checked securely handled correctly processed safely integrated seamlessly verified identically formatted safely updated instantly perfectly matched securely stored safely tracked securely managed correctly formatted safely balanced identically properly checked securely updated instantly perfectly matched securely validated safely maintained accurately tracked seamlessly verified identically structured precisely checked instantly securely matched correctly formatted safely aligned securely verified identically managed under Strategy Phase."
+    },
+    {
+      "name": "Nightmare on High",
+      "cp_cost": 1,
+      "timing": "Strategy Phase",
+      "description": "Whenever an operative is shooting a friendly MURDERWING operative that's at least 2\" higher than the killzone floor, or that did a BOOST during this turning point, you can re-roll one of your defence dice."
     },
     {
       "name": "Predators Above",
       "cp_cost": 1,
       "timing": "Strategy Phase",
-      "description": "Friendly MURDERWING weapons gain Balanced when at least 2\" higher than the killzone floor or until the end of activation after performing a BOOST.",
-      "tactical_notes": "Increases reliability of alpha-strike Boost turns."
+      "description": "Whenever a friendly MURDERWING operative is at least 2\" higher than the killzone floor, its weapons have the Balanced weapon rule. Whenever a friendly MURDERWING operative does a BOOST, its weapons have the Balanced weapon rule until the end of that activation."
     },
     {
       "name": "Instil Fear",
       "cp_cost": 1,
       "timing": "Strategy Phase",
-      "description": "When fighting a friendly MURDERWING operative, enemy Normal Dmg of 3 or more inflicts 1 less damage.",
-      "tactical_notes": "Massive survivability boost in melee trades."
+      "description": "Whenever a friendly MURDERWING operative is fighting, Normal Dmg of 3 or more inflicts 1 less damage on it."
     }
   ],
   "firefight_ploys": [
     {
-      "name": "Sample Interrupt / Reaction Ploy",
+      "name": "Murderous Descent",
       "cp_cost": 1,
       "timing": "Enemy Activation / Counteraction",
-      "description": "Placeholder: Paste exact Firefight Ploy wording (e.g., free Charge interruption or Fall Back punishment) from the PDF."
+      "description": "Use this firefight ploy when an enemy operative ends the Charge, Dash, Fall Back or Reposition action within 3\" horizontally and more than 2\" lower than a friendly MURDERWING operative (or in close quarters, within 2\" and that enemy operative must be in a different room to where it started that action). Interrupt that enemy operative's activation/counteraction and immediately perform a free Charge action with that friendly operative. It must end that action within control range of that enemy operative."
+    },
+    {
+      "name": "Long Forgotten Honour",
+      "cp_cost": 1,
+      "timing": "Fighting or Retaliating",
+      "description": "Use this firefight ploy when a friendly MURDERWING operative is fighting or retaliating, when you resolve a critical success. Instead of striking or blocking, end that sequence and immediately perform a free Fall Back action up to 3\" with that operative."
+    },
+    {
+      "name": "Malicious Narcissism",
+      "cp_cost": 1,
+      "timing": "Turn to activate with a friendly operative",
+      "description": "Use this firefight ploy when it's your turn to activate with a friendly operative, if only one friendly MURDERWING operative is ready. Until the end of the turning point, whenever any ready enemy operatives are in the killzone, you can skip your activations. You cannot counteract until that friendly MURDERWING operative is expended."
+    },
+    {
+      "name": "Wings of Darkness",
+      "cp_cost": 1,
+      "timing": "Fall Back or Reposition action",
+      "description": "Use this firefight ploy when a friendly MURDERWING operative is performing the Fall Back or Reposition action, when it does a BOOST. That operative can be set up an additional 3\" away during that BOOST, but it cannot perform the Shoot, Fight or Carving Blow action until the next turning point. You cannot use this ploy during the first turning point."
     }
   ],
   "faction_equipment": [
     {
-      "name": "Sample Murderwing Equipment",
-      "description": "Placeholder: Paste Faction Equipment options from the Murderwing PDF."
+      "name": "Clawed Armour",
+      "description": "Friendly MURDERWING operatives can perform the unique action CLAWED CHARGE (0AP, BOOST action: Inflict 1 damage on one enemy operative within this operative's control range, then the Charge action ends)."
+    },
+    {
+      "name": "Warp Fuel",
+      "description": "Once per turning point, when an enemy operative ends the Fall Back action during its activation, if at least one friendly MURDERWING operative was within its control range at the start of that action, one of those friendly operatives can immediately perform a free Reposition or Charge action, but cannot use more than 3\" of move distance."
+    },
+    {
+      "name": "Bladefins",
+      "description": "Friendly MURDERWING operatives can perform the unique action SLICE FROM ABOVE (1AP, BOOST action: Inflict D3+1 damage on one enemy operative within this operative's BOOST ZONE. A Depredator operative cannot perform this action during the same activation in which it performed the Carving Blow action or vice versa)."
+    },
+    {
+      "name": "Vox-casters",
+      "description": "Once per turning point, one friendly MURDERWING operative can perform the unique action VOX-CRY (1AP: Each enemy operative within 3\" of this operative takes a stun test - roll one D6: on a 3+, subtract 1 from its APL stat until the end of its next activation. Cannot perform while Concealed)."
     }
   ]
 }

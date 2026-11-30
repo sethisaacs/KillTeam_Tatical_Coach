@@ -1,82 +1,439 @@
 {
   "faction_name": "Canoptek Circle",
   "version": "1.0",
-  "archetypes": ["Security", "Recon"],
+  "archetypes": [
+    "Security",
+    "Recon"
+  ],
   "faction_rules": [
     {
-      "name": "Example: Canoptek Matrix / Node Rule",
+      "name": "Obelisk Node Matrix",
       "category": "Core Faction Mechanic",
-      "description": "Placeholder: Paste exact wording from the Canoptek Circle PDF regarding node ranges, network buffs, or reanimation protocols.",
+      "description": "Obelisk nodes are concentrations of Necron technology, hubs of energy and data streams. As a STRATEGIC GAMBIT in the first turning point, place your three OBELISK NODE markers wholly within your territory. As a STRATEGIC GAMBIT in each turning point after the first, you can move each of your OBELISK NODE markers up to 3\" horizontally. Whenever one of your OBELISK NODE markers is within 6\" horizontally of another of your OBELISK NODE markers, those markers and the area between them create an OBELISK NODE MATRIX above and below. Whenever a friendly CANOPTEK CIRCLE operative is within your OBELISK NODE MATRIX: Weapons on its datacard have the Accurate 1 weapon rule; Add 1 to its APL stat (to a maximum of 3). Your OBELISK NODE markers control other markers within 1\" of them that no enemy operatives contest.",
       "tactical_notes": "High priority for positional scoring; losing key node controllers breaks team synergy."
     }
   ],
   "operatives": [
     {
-      "id": "canoptek_leader_placeholder",
-      "name": "Sample Operative (Replace from PDF)",
-      "keywords": ["CANOPTEK CIRCLE", "NECRON", "LEADER"],
+      "id": "geomancer",
+      "name": "Geomancer",
+      "keywords": [
+        "CANOPTEK CIRCLE",
+        "NECRON",
+        "LEADER",
+        "CRYPTEK",
+        "GEOMANCER"
+      ],
       "stats": {
         "apl": 3,
         "move_inches": 6,
         "save": "3+",
-        "wounds": 12
+        "wounds": 14
+      },
+      "point_value_weight": 9,
+      "weapons": [
+        {
+          "name": "Spark",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "4+",
+          "damage_normal": 2,
+          "damage_critical": 3,
+          "special_rules": [
+            "Range 4\"",
+            "Piercing 1"
+          ]
+        },
+        {
+          "name": "Claws & spark",
+          "type": "Melee",
+          "attacks": 3,
+          "hit": "4+",
+          "damage_normal": 3,
+          "damage_critical": 4,
+          "special_rules": [
+            "Lethal 5+",
+            "Stun"
+          ]
+        },
+        {
+          "name": "Tremorglaive (part matter)",
+          "type": "Melee",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 4,
+          "damage_critical": 5,
+          "special_rules": [
+            "Piercing 1",
+            "Piercing Crits 2"
+          ]
+        },
+        {
+          "name": "Tremorglaive (quake)",
+          "type": "Melee",
+          "attacks": 5,
+          "hit": "3+",
+          "damage_normal": 1,
+          "damage_critical": 2,
+          "special_rules": [
+            "Blast 2\"",
+            "Seek Light",
+            "Stun"
+          ]
+        },
+        {
+          "name": "Tremorglaive (sweep)",
+          "type": "Melee",
+          "attacks": 4,
+          "hit": "4+",
+          "damage_normal": 4,
+          "damage_critical": 5,
+          "special_rules": [
+            "Severe",
+            "Shock",
+            "Stun"
+          ]
+        }
+      ],
+      "unique_actions": [
+        {
+          "name": "Geomantic Disturbance",
+          "ap_cost": 1,
+          "description": "Select a point on a terrain feature; that point must be visible to and within 8\" of this operative. Separately roll 2D6 for each operative within 2\" of that point. If the result is higher than that operative\u2019s remaining wounds, inflict damage on it equal to the difference."
+        },
+        {
+          "name": "Canoptek Control",
+          "ap_cost": 1,
+          "description": "SUPPORT. Select one friendly CANOPTEK CIRCLE CANOPTEK operative visible to and within 6\" of this operative, or within your OBELISK NODE MATRIX. That operative can immediately perform a 1AP action for free; it cannot move more than 2\", or must be set up wholly within 2\" if it\u2019s removed and set up again."
+        },
+        {
+          "name": "Molecular Breach",
+          "ap_cost": 1,
+          "description": "SUPPORT. Select one friendly CANOPTEK CIRCLE operative visible to and within 6\" of this operative, or within your OBELISK NODE MATRIX. The next time the selected operative moves, don\u2019t move it. Instead, remove it from the killzone and set it back up wholly within a distance equal to its Move stat horizontally of its original location."
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Obelisk Node Control",
+          "description": "Whenever this operative would perform a mission action (excluding Retrieve, Approved Ops 2025), if it requires this operative to control an objective marker, you can instead determine control from one of your OBELISK NODE markers. Whenever this operative would perform the Operate Hatch action, you can open or close a hatchway whose access point is within 1\" of one of your OBELISK NODE markers instead."
+        }
+      ]
+    },
+    {
+      "id": "canoptek_tomb_crawler",
+      "name": "Canoptek Tomb Crawler",
+      "keywords": [
+        "CANOPTEK CIRCLE",
+        "NECRON",
+        "CANOPTEK",
+        "TOMB CRAWLER"
+      ],
+      "stats": {
+        "apl": 2,
+        "move_inches": 5,
+        "save": "3+",
+        "wounds": 18
       },
       "point_value_weight": 8,
       "weapons": [
         {
-          "name": "Sample Ranged Weapon",
+          "name": "Transdimensional isolator",
           "type": "Ranged",
-          "attacks": 4,
-          "hit": "3+",
-          "damage_normal": 3,
-          "damage_critical": 4,
-          "special_rules": ["Piercing 1", "Lethal 5+"]
+          "attacks": 5,
+          "hit": "4+",
+          "damage_normal": 5,
+          "damage_critical": 6,
+          "special_rules": [
+            "Dimensional Banishment*"
+          ]
         },
         {
-          "name": "Sample Melee Weapon",
+          "name": "Twin gauss reapers (focused)",
+          "type": "Ranged",
+          "attacks": 5,
+          "hit": "4+",
+          "damage_normal": 4,
+          "damage_critical": 5,
+          "special_rules": [
+            "Piercing 1",
+            "Severe"
+          ]
+        },
+        {
+          "name": "Twin gauss reapers (sweeping)",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "4+",
+          "damage_normal": 4,
+          "damage_critical": 5,
+          "special_rules": [
+            "Piercing 1",
+            "Severe",
+            "Torrent 1\""
+          ]
+        },
+        {
+          "name": "Claws",
           "type": "Melee",
           "attacks": 4,
-          "hit": "3+",
+          "hit": "4+",
+          "damage_normal": 4,
+          "damage_critical": 4,
+          "special_rules": []
+        }
+      ],
+      "unique_actions": [],
+      "abilities": [
+        {
+          "name": "Weapon Sentinel",
+          "description": "Whenever your opponent is selecting a valid target, if this operative has a Conceal order, it cannot use Light terrain for cover."
+        },
+        {
+          "name": "Steadfast",
+          "description": "Whenever determining control of a marker, you can treat this operative\u2019s APL stat as 3."
+        }
+      ]
+    },
+    {
+      "id": "canoptek_accelerator",
+      "name": "Canoptek Macrocyte Accelerator",
+      "keywords": [
+        "CANOPTEK CIRCLE",
+        "NECRON",
+        "CANOPTEK",
+        "MACROCYTE",
+        "ACCELERATOR"
+      ],
+      "stats": {
+        "apl": 2,
+        "move_inches": 7,
+        "save": "4+",
+        "wounds": 7
+      },
+      "point_value_weight": 6,
+      "weapons": [
+        {
+          "name": "Atomiser beam",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "4+",
           "damage_normal": 3,
-          "damage_critical": 5,
+          "damage_critical": 4,
+          "special_rules": [
+            "Range 6\"",
+            "Lethal 5+"
+          ]
+        },
+        {
+          "name": "Claws & tail",
+          "type": "Melee",
+          "attacks": 4,
+          "hit": "4+",
+          "damage_normal": 3,
+          "damage_critical": 4,
           "special_rules": []
         }
       ],
       "unique_actions": [
         {
-          "name": "Sample Unique Action",
+          "name": "Overcharge",
           "ap_cost": 1,
-          "description": "Placeholder: Paste exact action text and range restrictions from the datacard."
+          "description": "Select one other friendly CANOPTEK CIRCLE CANOPTEK operative visible to and within 3\" of this operative (or within your OBELISK NODE MATRIX). Until the end of that selected operative\u2019s next activation, add 1 to its APL stat."
+        },
+        {
+          "name": "Cranial Overload",
+          "ap_cost": 1,
+          "description": "Select one enemy operative visible to and within 3\" of this operative (or within your OBELISK NODE MATRIX). Until the end of that enemy operative\u2019s next activation, subtract 1 from its APL stat."
+        }
+      ],
+      "abilities": []
+    },
+    {
+      "id": "canoptek_reanimator",
+      "name": "Canoptek Macrocyte Reanimator",
+      "keywords": [
+        "CANOPTEK CIRCLE",
+        "NECRON",
+        "CANOPTEK",
+        "MACROCYTE",
+        "REANIMATOR"
+      ],
+      "stats": {
+        "apl": 2,
+        "move_inches": 7,
+        "save": "4+",
+        "wounds": 7
+      },
+      "point_value_weight": 7,
+      "weapons": [
+        {
+          "name": "Gauss scalpel",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "4+",
+          "damage_normal": 2,
+          "damage_critical": 3,
+          "special_rules": [
+            "Piercing 1"
+          ]
+        },
+        {
+          "name": "Claws & tail",
+          "type": "Melee",
+          "attacks": 3,
+          "hit": "4+",
+          "damage_normal": 3,
+          "damage_critical": 4,
+          "special_rules": []
+        }
+      ],
+      "unique_actions": [
+        {
+          "name": "Nanoscarab Beam",
+          "ap_cost": 1,
+          "description": "Select one friendly CANOPTEK CIRCLE operative visible to and within 6\" of this operative (or within your OBELISK NODE MATRIX). The selected operative regains up to 3D3 lost wounds."
         }
       ],
       "abilities": [
         {
-          "name": "Sample Passive Ability",
-          "description": "Placeholder: Paste passive ability text from the datacard."
+          "name": "Reanimate",
+          "description": "Once per turning point, when another friendly CANOPTEK CIRCLE operative would be incapacitated, if that operative is visible to and within 6\" of this operative (or within your OBELISK NODE MATRIX), you can use this rule. That friendly operative isn\u2019t incapacitated, has 1 wound remaining, can immediately perform a free Dash action, and subtracts 1 from its APL until the end of its next activation."
+        }
+      ]
+    },
+    {
+      "id": "canoptek_warrior",
+      "name": "Canoptek Macrocyte Warrior",
+      "keywords": [
+        "CANOPTEK CIRCLE",
+        "NECRON",
+        "CANOPTEK",
+        "MACROCYTE",
+        "WARRIOR"
+      ],
+      "stats": {
+        "apl": 2,
+        "move_inches": 7,
+        "save": "4+",
+        "wounds": 7
+      },
+      "point_value_weight": 5,
+      "weapons": [
+        {
+          "name": "Tesla caster (focused)",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "4+",
+          "damage_normal": 2,
+          "damage_critical": 3,
+          "special_rules": []
+        },
+        {
+          "name": "Tesla caster (living lightning)",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "4+",
+          "damage_normal": 2,
+          "damage_critical": 3,
+          "special_rules": [
+            "Blast 2\""
+          ]
+        },
+        {
+          "name": "Claws & tail",
+          "type": "Melee",
+          "attacks": 3,
+          "hit": "4+",
+          "damage_normal": 3,
+          "damage_critical": 4,
+          "special_rules": []
+        }
+      ],
+      "unique_actions": [],
+      "abilities": [
+        {
+          "name": "Aggressive Defence",
+          "description": "If this operative is incapacitated by an enemy operative within 2\" of it, before this operative is removed from the killzone, roll one D3: on a 2+, inflict 1 damage on that enemy operative equal to the result."
+        },
+        {
+          "name": "Expendable Construct",
+          "description": "This operative is ignored for your opponent\u2019s kill/elimination op and for victory conditions requiring operatives to escape, survive, or be incapacitated."
+        },
+        {
+          "name": "A Ceaseless Scuttling",
+          "description": "As a STRATEGIC GAMBIT in each turning point after the first, if you have less than three non-incapacitated friendly CANOPTEK CIRCLE WARRIOR operatives, you can set up another one ready and with a Conceal order wholly within your drop zone."
         }
       ]
     }
   ],
   "strategy_ploys": [
     {
-      "name": "Sample Strategy Ploy",
+      "name": "Cryptogravitic Repulsion",
       "cp_cost": 1,
       "timing": "Strategy Phase",
-      "description": "Placeholder: Paste Strategy Ploy text from the PDF."
+      "description": "Once per action, the first time an enemy operative would move within your OBELISK NODE MATRIX, the distance is treated as an additional 1\"."
+    },
+    {
+      "name": "Souldrain",
+      "cp_cost": 1,
+      "timing": "Strategy Phase",
+      "description": "Whenever an enemy operative is within your OBELISK NODE MATRIX, or fighting/retaliating against a friendly operative within it, subtract 1 from both Dmg stats of that enemy operative's melee weapons (to a minimum of 2) until the end of the activation/counteraction."
+    },
+    {
+      "name": "Hypershielding",
+      "cp_cost": 1,
+      "timing": "Strategy Phase",
+      "description": "Whenever an operative is shooting a friendly CANOPTEK CIRCLE operative, if your OBELISK NODE MATRIX is intervening or the operative is within it, you can re-roll any of your defence dice results of one result."
+    },
+    {
+      "name": "Transdynamic Amplification",
+      "cp_cost": 1,
+      "timing": "Strategy Phase",
+      "description": "Whenever a friendly CANOPTEK CIRCLE operative is shooting, if your OBELISK NODE MATRIX is intervening or the target is within it, that friendly operative\u2019s weapons have the Ceaseless weapon rule."
     }
   ],
   "firefight_ploys": [
     {
-      "name": "Sample Firefight Ploy",
+      "name": "Nodal Response",
       "cp_cost": 1,
-      "timing": "During Activation / Enemy Attack",
-      "description": "Placeholder: Paste Firefight Ploy text from the PDF."
+      "timing": "During Activation",
+      "description": "Use this firefight ploy during a friendly CANOPTEK CIRCLE operative\u2019s activation. You can either change one of the strategy ploys used during this turning point or use a strategy ploy now."
+    },
+    {
+      "name": "Sacrificial Thrall",
+      "cp_cost": 1,
+      "timing": "During Shoot/Fight Action",
+      "description": "Use when a friendly CANOPTEK CIRCLE GEOMANCER is targeted. Select one other friendly CANOPTEK CIRCLE CANOPTEK operative within 3\" to become the target instead."
+    },
+    {
+      "name": "Shield Flare",
+      "cp_cost": 1,
+      "timing": "During Attack Dice Step",
+      "description": "Use when an attack dice inflicts Normal Dmg on a friendly operative within or across your OBELISK NODE MATRIX to ignore that inflicted damage."
+    },
+    {
+      "name": "Animate Obelisk Nodes",
+      "cp_cost": 1,
+      "timing": "Turn to Activate/Counteract",
+      "description": "Move any number of your OBELISK NODE markers up to 6\" horizontally combined."
     }
   ],
   "faction_equipment": [
     {
-      "name": "Sample Faction Equipment",
-      "description": "Placeholder: Paste Faction Equipment text from the PDF."
+      "name": "Nanoscarab Caskets",
+      "description": "Whenever a friendly CANOPTEK CIRCLE operative is activated, it regains up to D3 lost wounds."
+    },
+    {
+      "name": "Phase Shifter",
+      "description": "Once per turning point, when an operative is shooting a friendly GEOMANCER, worsen the x of the Piercing weapon rule by 1 until the end of that sequence."
+    },
+    {
+      "name": "Matrix Manipulator",
+      "description": "Once per battle, a friendly GEOMANCER is treated as your fourth OBELISK NODE marker until the end of that activation/counteraction."
+    },
+    {
+      "name": "Awakened Obelisk Nodes",
+      "description": "After revealing this equipment, roll one D3 to use the Animate Obelisk Nodes firefight ploy for 0CP a number of times equal to the result."
     }
   ]
 }
