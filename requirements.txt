@@ -3,3 +3,4 @@ pymupdf
 shapely
 python-dotenv
 pydantic
+requests
