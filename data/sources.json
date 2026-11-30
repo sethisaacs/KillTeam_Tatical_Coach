@@ -1,0 +1,16 @@
+{
+  "teams": {
+    "canoptek_circle": {
+      "faction_name": "Canoptek Circle",
+      "pdf_url": "https://assets.warhammer-community.com/eng_canoptek_circle_online_rules-oyuqtupnb7-kwrjrlduzv.pdf",
+      "output_json": "data/teams/canoptek_circle.json",
+      "last_sha256": ""
+    },
+    "murderwing": {
+      "faction_name": "Murderwing",
+      "pdf_url": "https://assets.warhammer-community.com/eng_28-01_kill_team_team_rules_murderwing-nk5ocpzzgd-qcvchireiu.pdf",
+      "output_json": "data/teams/murderwing.json",
+      "last_sha256": ""
+    }
+  }
+}
