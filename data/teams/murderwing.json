@@ -1,0 +1,109 @@
+{
+  "faction_name": "Murderwing",
+  "version": "1.0",
+  "archetypes": ["Recon", "Seek & Destroy"],
+  "faction_rules": [
+    {
+      "name": "Astartes",
+      "category": "Core Faction Mechanic",
+      "description": "During each friendly MURDERWING operative's activation, it can perform either two Shoot actions or two Fight actions (if two Shoot actions, a bolt pistol must be selected for at least one). Each friendly MURDERWING operative can counteract regardless of its order.",
+      "tactical_notes": "High action economy; even Concealed operatives can counteract, making threat zones larger than standard teams."
+    },
+    {
+      "name": "Boost & Boost Zones",
+      "category": "Core Faction Mechanic",
+      "description": "Some actions are performed during movement when a BOOST is used (max one BOOST action per activation). In Close Quarters (e.g., Killzone: Tomb World), Boost distances cannot be measured over or through Wall terrain or through open hatchways.",
+      "tactical_notes": "Turns movement itself into an offensive threat on open/Vantage boards like Volkus, but restricted by walls in Tomb World."
+    },
+    {
+      "name": "Boon of Damnation",
+      "category": "Core Faction Mechanic",
+      "description": "Once per action when specified, roll 1D6 against the operative's current Damnation points. If higher, resolve the boon and gain 1 Damnation point.",
+      "tactical_notes": "Adds snowballing buff potential on key elite operatives."
+    }
+  ],
+  "operatives": [
+    {
+      "id": "murderwing_chaos_lord_placeholder",
+      "name": "Chaos Lord with Jump Pack (Replace exact stats from PDF)",
+      "keywords": ["MURDERWING", "CHAOS", "HERETIC ASTARTES", "LEADER"],
+      "stats": {
+        "apl": 3,
+        "move_inches": 6,
+        "save": "3+",
+        "wounds": 14
+      },
+      "point_value_weight": 9,
+      "weapons": [
+        {
+          "name": "Plasma Pistol (Standard/Supercharge)",
+          "type": "Ranged",
+          "attacks": 4,
+          "hit": "3+",
+          "damage_normal": 3,
+          "damage_critical": 5,
+          "special_rules": ["Range 8\"", "Piercing 1"]
+        },
+        {
+          "name": "Sample Melee Weapon",
+          "type": "Melee",
+          "attacks": 5,
+          "hit": "3+",
+          "damage_normal": 4,
+          "damage_critical": 5,
+          "special_rules": ["Lethal 5+"]
+        }
+      ],
+      "unique_actions": [
+        {
+          "name": "Sample BOOST Action",
+          "ap_cost": 0,
+          "description": "Placeholder: Paste exact BOOST action text (e.g., Boost Zone or Charge impact damage) from the Murderwing PDF."
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Sample Specialist Ability (e.g., Curseclaw / Shrieker / Depredator)",
+          "description": "Placeholder: Paste exact operative ability text from the PDF."
+        }
+      ]
+    }
+  ],
+  "strategy_ploys": [
+    {
+      "name": "Cull the Weak",
+      "cp_cost": 1,
+      "timing": "Strategy Phase",
+      "description": "Friendly MURDERWING weapons gain Punishing when shooting or fighting targets at least 2\" lower or wounded/vulnerable per PDF conditions.",
+      "tactical_notes": "Strong synergy with Vantage terrain on Volkus."
+    },
+    {
+      "name": "Predators Above",
+      "cp_cost": 1,
+      "timing": "Strategy Phase",
+      "description": "Friendly MURDERWING weapons gain Balanced when at least 2\" higher than the killzone floor or until the end of activation after performing a BOOST.",
+      "tactical_notes": "Increases reliability of alpha-strike Boost turns."
+    },
+    {
+      "name": "Instil Fear",
+      "cp_cost": 1,
+      "timing": "Strategy Phase",
+      "description": "When fighting a friendly MURDERWING operative, enemy Normal Dmg of 3 or more inflicts 1 less damage.",
+      "tactical_notes": "Massive survivability boost in melee trades."
+    }
+  ],
+  "firefight_ploys": [
+    {
+      "name": "Sample Interrupt / Reaction Ploy",
+      "cp_cost": 1,
+      "timing": "Enemy Activation / Counteraction",
+      "description": "Placeholder: Paste exact Firefight Ploy wording (e.g., free Charge interruption or Fall Back punishment) from the PDF."
+    }
+  ],
+  "faction_equipment": [
+    {
+      "name": "Sample Murderwing Equipment",
+      "description": "Placeholder: Paste Faction Equipment options from the Murderwing PDF."
+    }
+  ]
+}
