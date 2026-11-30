@@ -6,6 +6,7 @@ import fitz  # PyMuPDF
 import requests
 from dotenv import load_dotenv
 from google import genai
+from google.genai.errors import ServerError
 from pydantic import BaseModel, Field
 
 load_dotenv()
@@ -108,16 +109,27 @@ def parse_team_with_gemini(faction_name: str, pdf_text: str, existing_json: str)
     OFFICIAL PDF TEXT:
     {pdf_text}
     """
-    response = client.models.generate_content(
-        model="gemini-3.8-flash",
-        contents=prompt,
-        config={
-            "response_mime_type": "application/json",
-            "response_schema": TeamSchema,
-            "temperature": 0.1,
-        },
-    )
-    return response.text
+    models_to_try = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
+    last_error = None
+
+    for model_name in models_to_try:
+        try:
+            print(f"[API] Trying {model_name}...")
+            response = client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+                config={
+                    "response_mime_type": "application/json",
+                    "response_schema": TeamSchema,
+                    "temperature": 0.1,
+                },
+            )
+            return response.text
+        except ServerError as e:
+            print(f"[WARN] {model_name} unavailable ({e}), falling back...")
+            last_error = e
+
+    raise last_error
 
 
 def main() -> None:
