@@ -19,19 +19,19 @@
       "title": "Kill Team Lite Rules",
       "pdf_url": "https://assets.warhammer-community.com/eng_jul25_kt_lite_rules-jmjv4hdamy-qlsqxdf83p.pdf",
       "output_json": "data/ops/lite_rules.json",
-      "last_sha256": ""
+      "last_sha256": "368eaa5e555550d64542f475b2696ef19f77712b48ab153db23256ac46ab2db1"
     },
     "universal_equipment": {
       "title": "Universal Equipment",
       "pdf_url": "https://assets.warhammer-community.com/eng_28-10_kill_team_key_downloads_universal_equipment-oz2irjwu3t-dj0aczxjeo.pdf",
       "output_json": "data/ops/universal_equipment.json",
-      "last_sha256": ""
+      "last_sha256": "b6130c6a52585c11f23065816addee321d035fb9329f33c836ef7a5c4dd5f204"
     },
     "approved_ops_update_log": {
       "title": "Approved Ops Update Log",
       "pdf_url": "https://assets.warhammer-community.com/eng_02-12_kt_key_downloads_approved_ops_update_log-rceka2kege-xjccqr1ikd.pdf",
       "output_json": "data/ops/approved_ops.json",
-      "last_sha256": ""
+      "last_sha256": "0cbfaab1a6c13df6b7f16fb41629b11733cec2a4f6b55aa4c0f6ba74a9c4bff0"
     }
   }
 }
