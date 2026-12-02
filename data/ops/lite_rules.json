@@ -1,0 +1,181 @@
+{
+  "pack_name": "Kill Team Lite Rules",
+  "version": "1.0",
+  "game_structure": {
+    "turning_points": 4,
+    "starting_cp": 2,
+    "tp1_cp_gain": 1,
+    "subsequent_cp_gain": {
+      "initiative_player": 1,
+      "non_initiative_player": 2
+    },
+    "phases": [
+      {
+        "name": "Strategy Phase",
+        "steps": [
+          "Roll off for initiative (D6; tie goes to player who did not currently have initiative).",
+          "Gain Command Points (1 CP in TP1; afterward 1 CP for initiative player, 2 CP for non-initiative player).",
+          "Ready all friendly operatives.",
+          "Alternate using Strategic Gambits / Strategy Ploys (1 CP each, max once per TP) or passing."
+        ]
+      },
+      {
+        "name": "Firefight Phase",
+        "steps": [
+          "Alternate activating ready friendly operatives starting with the player who has initiative.",
+          "Select Engage or Conceal order at the start of activation, then spend AP on actions.",
+          "When all friendly operatives are expended but opponent still has ready operatives, one expended friendly operative with an Engage order may Counteract to perform a free 1 AP action (max 2\" move, once per TP per operative)."
+        ]
+      }
+    ],
+    "tactical_notes": "Losing initiative after TP1 grants 2 CP instead of 1 CP—critical for CP-hungry teams like Canoptek Circle or Murderwing."
+  },
+  "orders_and_targeting": {
+    "Engage": {
+      "allowed_actions": "All standard actions plus Counteract.",
+      "valid_target_condition": "Visible to the active operative."
+    },
+    "Conceal": {
+      "allowed_actions": "Cannot perform Shoot (unless weapon has Silent), Charge, or Counteract.",
+      "valid_target_condition": "Visible to the active operative AND not in Cover."
+    },
+    "visibility_and_cover": {
+      "visible": "Unobstructed straight line from the active operative's head to any part of the target model (excluding bases).",
+      "cover": "Target is within 1\" of intervening terrain; grants 1 retained normal defence success without rolling (ignored by Saturate).",
+      "tactical_notes": "Keep key operatives in Conceal behind Light/Heavy cover on TP1 to deny early alpha strikes."
+    }
+  },
+  "universal_actions": [
+    {
+      "id": "action_reposition",
+      "name": "Reposition",
+      "ap_cost": 1,
+      "restrictions": "Cannot be performed while within enemy control range, or in the same activation as Charge or Fall Back. Cannot move within enemy control range.",
+      "description": "Move the operative up to its Move stat in inches."
+    },
+    {
+      "id": "action_dash",
+      "name": "Dash",
+      "ap_cost": 1,
+      "restrictions": "Cannot move more than 3\" or climb. Cannot be performed while within enemy control range or in the same activation as Charge.",
+      "description": "Move like a Reposition up to 3\"."
+    },
+    {
+      "id": "action_charge",
+      "name": "Charge",
+      "ap_cost": 1,
+      "restrictions": "Cannot be performed with a Conceal order, while within enemy control range, or in the same activation as Reposition, Dash, or Fall Back.",
+      "description": "Move up to Move stat + 2\" and must finish within enemy control range."
+    },
+    {
+      "id": "action_fall_back",
+      "name": "Fall Back",
+      "ap_cost": 2,
+      "restrictions": "Can only be performed while within enemy control range. Cannot be performed in the same activation as Reposition or Charge.",
+      "description": "Move up to Move stat out of enemy control range."
+    },
+    {
+      "id": "action_shoot",
+      "name": "Shoot",
+      "ap_cost": 1,
+      "restrictions": "Requires Engage order (unless weapon has Silent). Target must be valid and have no friendly operatives in its control range.",
+      "description": "Roll attack dice (D6 equal to Atk vs Hit; 6s are crits, 1s always fail); defender rolls 3 defence dice vs Save (plus 1 auto-normal if in cover)."
+    },
+    {
+      "id": "action_fight",
+      "name": "Fight",
+      "ap_cost": 1,
+      "restrictions": "Target must be an enemy operative within the active operative's control range.",
+      "description": "Both players roll attack dice simultaneously; starting with attacker, alternate striking for Normal/Critical damage or blocking opponent's successes."
+    }
+  ],
+  "universal_ploys": [
+    {
+      "id": "ploy_command_reroll",
+      "name": "Command Re-roll",
+      "type": "Firefight Ploy",
+      "cp_cost": 1,
+      "restrictions": "Can be used more than once per turning point (unlike other ploys).",
+      "description": "Use after rolling attack or defence dice to re-roll one of those dice."
+    }
+  ],
+  "damage_states": {
+    "wounded": "Fewer than starting wounds; no stat penalty.",
+    "injured": "Fewer than half starting wounds; subtract 2\" from Move stat and worsen weapon Hit stat by 1.",
+    "incapacitated": "0 or fewer wounds; operative is removed from the killzone."
+  },
+  "weapon_rules": [
+    {
+      "name": "Accurate x",
+      "description": "Retain up to x attack dice as normal successes without rolling (multiple instances cap at Accurate 2)."
+    },
+    {
+      "name": "Balanced",
+      "description": "Re-roll one attack die."
+    },
+    {
+      "name": "Blast x",
+      "description": "Make separate shooting attacks against the primary target and each secondary operative visible to and within x of it (regardless of Conceal)."
+    },
+    {
+      "name": "Brutal",
+      "description": "Opponent can only block with critical successes."
+    },
+    {
+      "name": "Ceaseless",
+      "description": "Re-roll all attack dice results of one chosen number (e.g., all 1s)."
+    },
+    {
+      "name": "Devastating x",
+      "description": "Each retained critical success immediately inflicts x damage (if prefixed with a distance, also hits operatives visible within that distance)."
+    },
+    {
+      "name": "Heavy (x only)",
+      "description": "Operative cannot shoot with this weapon in the same activation it moved, except for the specified move action x (e.g., Dash only)."
+    },
+    {
+      "name": "Hot",
+      "description": "After shooting, roll 1D6; if less than the weapon's Hit stat, inflict damage on the shooter."
+    },
+    {
+      "name": "Lethal x+",
+      "description": "Attack dice rolling x or higher are retained as critical successes."
+    },
+    {
+      "name": "Piercing x",
+      "description": "Defender rolls x fewer defence dice."
+    },
+    {
+      "name": "Range x",
+      "description": "Only targets within x inches of the active operative are valid."
+    },
+    {
+      "name": "Relentless",
+      "description": "Re-roll any number of attack dice."
+    },
+    {
+      "name": "Rending",
+      "description": "If you retain at least one critical success, upgrade one normal success to a critical success."
+    },
+    {
+      "name": "Saturate",
+      "description": "Defender cannot retain cover saves."
+    },
+    {
+      "name": "Seek",
+      "description": "Targets with a Conceal order cannot use cover to avoid being valid targets."
+    },
+    {
+      "name": "Severe",
+      "description": "If you retain zero critical successes, upgrade one normal success to a critical success."
+    },
+    {
+      "name": "Silent",
+      "description": "Operative can perform Shoot with this weapon while having a Conceal order."
+    },
+    {
+      "name": "Stun",
+      "description": "If you retain any critical successes, subtract 1 from the target's APL."
+    }
+  ]
+}
