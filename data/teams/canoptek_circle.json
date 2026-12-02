@@ -99,23 +99,23 @@
         {
           "name": "Geomantic Disturbance",
           "ap_cost": 1,
-          "description": "Select a point on a terrain feature; that point must be visible to and within 8\" of this operative. Separately roll 2D6 for each operative within 2\" of that point. If the result is higher than that operative\u2019s remaining wounds, inflict damage on it equal to the difference."
+          "description": "Select a point on a terrain feature; that point must be visible to and within 8\" of this operative. Separately roll 2D6 for each operative within 2\" of that point. If the result is higher than that operative\u2019s remaining wounds, inflict damage on it equal to the difference. This operative cannot perform this action while it has a Conceal order, or while within control range of an enemy operative."
         },
         {
           "name": "Canoptek Control",
           "ap_cost": 1,
-          "description": "SUPPORT. Select one friendly CANOPTEK CIRCLE CANOPTEK operative visible to and within 6\" of this operative, or within your OBELISK NODE MATRIX. That operative can immediately perform a 1AP action for free; it cannot move more than 2\", or must be set up wholly within 2\" if it\u2019s removed and set up again."
+          "description": "SUPPORT. Select one friendly CANOPTEK CIRCLE CANOPTEK operative visible to and within 6\" of this operative, or within your OBELISK NODE MATRIX. That operative can immediately perform a 1AP action for free; it cannot move more than 2\", or must be set up wholly within 2\" if it\u2019s removed and set up again. This operative cannot perform this action while within control range of an enemy operative, or while counteracting."
         },
         {
           "name": "Molecular Breach",
           "ap_cost": 1,
-          "description": "SUPPORT. Select one friendly CANOPTEK CIRCLE operative visible to and within 6\" of this operative, or within your OBELISK NODE MATRIX. The next time the selected operative moves, don\u2019t move it. Instead, remove it from the killzone and set it back up wholly within a distance equal to its Move stat horizontally of its original location."
+          "description": "SUPPORT. Select one friendly CANOPTEK CIRCLE operative visible to and within 6\" of this operative, or within your OBELISK NODE MATRIX. The next time the selected operative moves, don\u2019t move it. Instead, remove it from the killzone and set it back up wholly within a distance equal to its Move stat horizontally of its original location. This operative cannot perform this action while within control range of an enemy operative."
         }
       ],
       "abilities": [
         {
           "name": "Obelisk Node Control",
-          "description": "Whenever this operative would perform a mission action (excluding Retrieve, Approved Ops 2025), if it requires this operative to control an objective marker, you can instead determine control from one of your OBELISK NODE markers. Whenever this operative would perform the Operate Hatch action, you can open or close a hatchway whose access point is within 1\" of one of your OBELISK NODE markers instead."
+          "description": "Whenever this operative would perform a mission action (excluding Pick Up Marker or Retrieve, Approved Ops 2025), if it requires this operative to control an objective marker, you can instead determine control from one of your OBELISK NODE markers. Whenever this operative would perform the Operate Hatch action, you can open or close a hatchway whose access point is within 1\" of one of your OBELISK NODE markers instead."
         }
       ]
     },
@@ -238,12 +238,12 @@
         {
           "name": "Overcharge",
           "ap_cost": 1,
-          "description": "Select one other friendly CANOPTEK CIRCLE CANOPTEK operative visible to and within 3\" of this operative (or within your OBELISK NODE MATRIX). Until the end of that selected operative\u2019s next activation, add 1 to its APL stat."
+          "description": "Select one other friendly CANOPTEK CIRCLE CANOPTEK operative visible to and within 3\" of this operative (or within your OBELISK NODE MATRIX). Until the end of that selected operative\u2019s next activation, add 1 to its APL stat. This operative cannot perform this action while within control range of an enemy operative."
         },
         {
           "name": "Cranial Overload",
           "ap_cost": 1,
-          "description": "Select one enemy operative visible to and within 3\" of this operative (or within your OBELISK NODE MATRIX). Until the end of that enemy operative\u2019s next activation, subtract 1 from its APL stat."
+          "description": "Select one enemy operative visible to and within 3\" of this operative (or within your OBELISK NODE MATRIX). Until the end of that enemy operative\u2019s next activation, subtract 1 from its APL stat. This operative cannot perform this action while within control range of an enemy operative."
         }
       ],
       "abilities": []
@@ -291,13 +291,13 @@
         {
           "name": "Nanoscarab Beam",
           "ap_cost": 1,
-          "description": "Select one friendly CANOPTEK CIRCLE operative visible to and within 6\" of this operative (or within your OBELISK NODE MATRIX). The selected operative regains up to 3D3 lost wounds."
+          "description": "Select one friendly CANOPTEK CIRCLE operative visible to and within 6\" of this operative (or within your OBELISK NODE MATRIX). The selected operative regains up to 3D3 lost wounds. This operative cannot perform this action while within control range of an enemy operative, or more than once per turning point."
         }
       ],
       "abilities": [
         {
           "name": "Reanimate",
-          "description": "Once per turning point, when another friendly CANOPTEK CIRCLE operative would be incapacitated, if that operative is visible to and within 6\" of this operative (or within your OBELISK NODE MATRIX), you can use this rule. That friendly operative isn\u2019t incapacitated, has 1 wound remaining, can immediately perform a free Dash action, and subtracts 1 from its APL until the end of its next activation."
+          "description": "Once per turning point, when another friendly CANOPTEK CIRCLE operative would be incapacitated, if that operative is visible to and within 6\" of this operative, or if this and that operative are within your OBELISK NODE MATRIX, you can use this rule, providing neither this nor that operative is within control range of an enemy operative. If you do, that friendly operative isn\u2019t incapacitated, has 1 wound remaining and cannot be incapacitated for the remainder of the action. After that action, that friendly operative can then immediately perform a free Dash action, but must end that action within this operative\u2019s control range or within your OBELISK NODE MATRIX. Subtract 1 from this and that operative\u2019s APL stats until the end of their next activations respectively, and if this rule was used during that friendly operative\u2019s activation, that activation ends."
         }
       ]
     },
@@ -357,7 +357,7 @@
         },
         {
           "name": "Expendable Construct",
-          "description": "This operative is ignored for your opponent\u2019s kill/elimination op and for victory conditions requiring operatives to escape, survive, or be incapacitated."
+          "description": "This operative is ignored for your opponent\u2019s kill/elimination op (when it\u2019s incapacitated, and when determining your starting number of operatives). It\u2019s also ignored for victory conditions and scoring VPs if either require operatives to \u2018escape\u2019, \u2018survive\u2019 or be incapacitated by enemy operatives."
         },
         {
           "name": "A Ceaseless Scuttling",
@@ -377,19 +377,19 @@
       "name": "Souldrain",
       "cp_cost": 1,
       "timing": "Strategy Phase",
-      "description": "Whenever an enemy operative is within your OBELISK NODE MATRIX, or fighting/retaliating against a friendly operative within it, subtract 1 from both Dmg stats of that enemy operative's melee weapons (to a minimum of 2) until the end of the activation/counteraction."
+      "description": "Whenever an enemy operative is within your OBELISK NODE MATRIX, or whenever it\u2019s fighting or retaliating against a friendly CANOPTEK CIRCLE operative that\u2019s within your OBELISK NODE MATRIX, subtract 1 from both Dmg stats of that enemy operative's melee weapons (to a minimum of 2) until the end of the activation/counteraction."
     },
     {
       "name": "Hypershielding",
       "cp_cost": 1,
       "timing": "Strategy Phase",
-      "description": "Whenever an operative is shooting a friendly CANOPTEK CIRCLE operative, if your OBELISK NODE MATRIX is intervening or the operative is within it, you can re-roll any of your defence dice results of one result."
+      "description": "Whenever an operative is shooting a friendly CANOPTEK CIRCLE operative, if your OBELISK NODE MATRIX is intervening, or that friendly operative is within your OBELISK NODE MATRIX, you can re-roll any of your defence dice results of one result."
     },
     {
       "name": "Transdynamic Amplification",
       "cp_cost": 1,
       "timing": "Strategy Phase",
-      "description": "Whenever a friendly CANOPTEK CIRCLE operative is shooting, if your OBELISK NODE MATRIX is intervening or the target is within it, that friendly operative\u2019s weapons have the Ceaseless weapon rule."
+      "description": "Whenever a friendly CANOPTEK CIRCLE operative is shooting, if your OBELISK NODE MATRIX is intervening, or the target is within your OBELISK NODE MATRIX, that friendly operative\u2019s weapons have the Ceaseless weapon rule."
     }
   ],
   "firefight_ploys": [
@@ -397,25 +397,25 @@
       "name": "Nodal Response",
       "cp_cost": 1,
       "timing": "During Activation",
-      "description": "Use this firefight ploy during a friendly CANOPTEK CIRCLE operative\u2019s activation. You can either change one of the strategy ploys used during this turning point or use a strategy ploy now."
+      "description": "Use this firefight ploy during a friendly CANOPTEK CIRCLE operative\u2019s activation, before or after it performs an action. You can either change one of the strategy ploys you used during this turning point, or use a strategy ploy now."
     },
     {
       "name": "Sacrificial Thrall",
       "cp_cost": 1,
       "timing": "During Shoot/Fight Action",
-      "description": "Use when a friendly CANOPTEK CIRCLE GEOMANCER is targeted. Select one other friendly CANOPTEK CIRCLE CANOPTEK operative within 3\" to become the target instead."
+      "description": "Use when a friendly CANOPTEK CIRCLE GEOMANCER operative is selected as the valid target of a Shoot action or to fight against during the Fight action. Select one other friendly CANOPTEK CIRCLE CANOPTEK operative visible to and within 3\" of that first friendly operative to become the valid target or to be fought against (as appropriate) instead. If it\u2019s the Shoot action, that other operative is only in cover or obscured if the original target was."
     },
     {
       "name": "Shield Flare",
       "cp_cost": 1,
       "timing": "During Attack Dice Step",
-      "description": "Use when an attack dice inflicts Normal Dmg on a friendly operative within or across your OBELISK NODE MATRIX to ignore that inflicted damage."
+      "description": "Use when an attack dice inflicts Normal Dmg on a friendly CANOPTEK CIRCLE operative. If your OBELISK NODE MATRIX is intervening, or that friendly operative is within your OBELISK NODE MATRIX, ignore that inflicted damage."
     },
     {
       "name": "Animate Obelisk Nodes",
       "cp_cost": 1,
       "timing": "Turn to Activate/Counteract",
-      "description": "Move any number of your OBELISK NODE markers up to 6\" horizontally combined."
+      "description": "Use this firefight ploy when it\u2019s your turn to activate or counteract with a friendly operative. Move any number of your OBELISK NODE markers instead. They can move up to 6\" horizontally combined, and distances are always rounded up to the nearest inch."
     }
   ],
   "faction_equipment": [
@@ -425,15 +425,15 @@
     },
     {
       "name": "Phase Shifter",
-      "description": "Once per turning point, when an operative is shooting a friendly GEOMANCER, worsen the x of the Piercing weapon rule by 1 until the end of that sequence."
+      "description": "Once per turning point, when an operative is shooting a friendly CANOPTEK CIRCLE GEOMANCER operative, at the start of the Roll Defence Dice step, you can use this rule. If you do, worsen the x of the Piercing weapon rule by 1 until the end of that sequence."
     },
     {
       "name": "Matrix Manipulator",
-      "description": "Once per battle, a friendly GEOMANCER is treated as your fourth OBELISK NODE marker until the end of that activation/counteraction."
+      "description": "Once per battle, during a friendly CANOPTEK CIRCLE operative\u2019s activation or counteraction, you can use this rule. If you do, until the end of that activation/counteraction, a friendly CANOPTEK CIRCLE GEOMANCER operative is treated as your fourth OBELISK NODE marker."
     },
     {
       "name": "Awakened Obelisk Nodes",
-      "description": "After revealing this equipment, roll one D3 to use the Animate Obelisk Nodes firefight ploy for 0CP a number of times equal to the result."
+      "description": "After revealing this equipment option, roll one D3. You can use the Animate Obelisk Nodes firefight ploy for 0CP a number of times during the battle equal to the result."
     }
   ]
 }
