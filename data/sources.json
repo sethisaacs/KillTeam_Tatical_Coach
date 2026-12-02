@@ -4,13 +4,33 @@
       "faction_name": "Canoptek Circle",
       "pdf_url": "https://assets.warhammer-community.com/eng_canoptek_circle_online_rules-oyuqtupnb7-kwrjrlduzv.pdf",
       "output_json": "data/teams/canoptek_circle.json",
-      "last_sha256": "1fdb059fa796381ed25dbbee41570b571ef95afa16c4a914c130446be1cad0a9"
+      "last_sha256": ""
     },
     "murderwing": {
       "faction_name": "Murderwing",
       "pdf_url": "https://assets.warhammer-community.com/eng_28-01_kill_team_team_rules_murderwing-nk5ocpzzgd-qcvchireiu.pdf",
       "output_json": "data/teams/murderwing.json",
-      "last_sha256": "e1a6fd00f75e91a1696eea3f41e6c4b9a95f30ce711fafef03cb8c813f046607"
+      "last_sha256": ""
+    }
+  },
+  "documents": {
+    "lite_rules": {
+      "title": "Kill Team Lite Rules",
+      "pdf_url": "https://assets.warhammer-community.com/eng_jul25_kt_lite_rules-jmjv4hdamy-qlsqxdf83p.pdf",
+      "output_json": "data/rules/lite_rules.json",
+      "last_sha256": ""
+    },
+    "universal_equipment": {
+      "title": "Universal Equipment",
+      "pdf_url": "https://assets.warhammer-community.com/eng_28-10_kill_team_key_downloads_universal_equipment-oz2irjwu3t-dj0aczxjeo.pdf",
+      "output_json": "data/ops/universal_equipment.json",
+      "last_sha256": ""
+    },
+    "approved_ops_update_log": {
+      "title": "Approved Ops Update Log",
+      "pdf_url": "https://assets.warhammer-community.com/eng_28-10_kill_team_key_downloads_approved_ops_update_log-yezxhbjlbm-xg2epdenil.pdf",
+      "output_json": "data/ops/approved_ops.json",
+      "last_sha256": ""
     }
   }
 }
