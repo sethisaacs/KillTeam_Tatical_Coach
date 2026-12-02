@@ -18,7 +18,7 @@
     "lite_rules": {
       "title": "Kill Team Lite Rules",
       "pdf_url": "https://assets.warhammer-community.com/eng_jul25_kt_lite_rules-jmjv4hdamy-qlsqxdf83p.pdf",
-      "output_json": "data/rules/lite_rules.json",
+      "output_json": "data/ops/lite_rules.json",
       "last_sha256": ""
     },
     "universal_equipment": {
